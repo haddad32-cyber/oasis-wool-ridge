@@ -1,0 +1,13 @@
+origin,trial_id,plot_id,day,calibration_id,calibrated,support,resolution_m,error_m,epsg,west_m,south_m,east_m,north_m,ndvi
+synthetic,synthetic-u1,S1-1,2026-03-05,synthetic-cal-1,yes,observed_rectangle,0.15,0.08,32636,500000.2,3300000.2,500009.8,3300005.8,0.42
+synthetic,synthetic-u1,S1-2,2026-03-05,synthetic-cal-1,yes,observed_rectangle,0.15,0.08,32636,500012.2,3300000.2,500021.8,3300005.8,0.54
+synthetic,synthetic-u1,S1-3,2026-03-05,synthetic-cal-1,yes,observed_rectangle,0.15,0.08,32636,500024.2,3300000.2,500033.8,3300005.8,0.68
+synthetic,synthetic-u1,S2-1,2026-03-05,synthetic-cal-1,yes,observed_rectangle,0.15,0.08,32636,500000.2,3300008.2,500009.8,3300013.8,0.51
+synthetic,synthetic-u1,S2-2,2026-03-05,synthetic-cal-1,yes,observed_rectangle,0.15,0.08,32636,500012.2,3300008.2,500021.8,3300013.8,0.59
+synthetic,synthetic-u1,S2-3,2026-03-05,synthetic-cal-1,yes,observed_rectangle,0.15,0.08,32636,500024.2,3300008.2,500033.8,3300013.8,0.66
+synthetic,synthetic-u1,S3-1,2026-03-05,synthetic-cal-1,yes,observed_rectangle,0.15,0.08,32636,500000.2,3300016.2,500009.8,3300021.8,0.46
+synthetic,synthetic-u1,S3-2,2026-03-05,synthetic-cal-1,yes,observed_rectangle,0.15,0.08,32636,500012.2,3300016.2,500021.8,3300021.8,0.58
+synthetic,synthetic-u1,S3-3,2026-03-05,synthetic-cal-1,yes,observed_rectangle,0.15,0.08,32636,500024.2,3300016.2,500033.8,3300021.8,0.72
+synthetic,synthetic-u1,S4-1,2026-03-05,synthetic-cal-1,yes,observed_rectangle,0.15,0.08,32636,500000.2,3300024.2,500009.8,3300029.8,0.55
+synthetic,synthetic-u1,S4-2,2026-03-05,synthetic-cal-1,yes,observed_rectangle,0.15,0.08,32636,500012.2,3300024.2,500021.8,3300029.8,0.52
+synthetic,synthetic-u1,S4-3,2026-03-05,synthetic-cal-1,yes,observed_rectangle,0.15,0.08,32636,500024.2,3300024.2,500034.2,3300029.8,0.63
