@@ -22,6 +22,8 @@ $("design").onchange=$("lens").onchange=experiment;experiment();
 function renderPlot(){const p=s.plots.find(q=>q.id===$("plot").value)||s.plots[0];const water=s.c.meter==="Plot meter"?control("pwater","Verified seasonal application",p.water,"number")+control("punit","Application unit",p.unit,"select",["L","mm","m³"])+control("pverified","Application volume verified",p.verified,"check"):s.c.meter==="Shared valve"?control("pshare","Measured share of valve delivery (%)",p.share,"number"):"";
   $("plotFields").innerHTML=Object.entries(pf).map(([k,l])=>control("p"+k,l,p[k],k==="notes"?"text":"number")).join("")+water}
 const heads=["Plot","Block","Cover","Valve","Area m²","A kg","B kg","Reject kg","Saleable kg","Total kg","Saleable kg/m²","Total kg/m²","Applied m³","Marketable kg/m³","Crew min","Row costs CU","Margin CU/m²"];
+// On-screen order: plot, cover and the two decision results first (CSV export keeps the heads order).
+const shown=[0,2,13,16,1,3,4,5,6,7,8,9,10,11,12,14,15];
 function resrows(){return s.plots.map(p=>{const r=Ridge.result(s,p);return [p.id,p.block,p.name,p.valve,p.area,p.a,p.b,p.reject,r.sale,r.total,r.sale==null?null:r.sale/p.area,r.total==null?null:r.total/p.area,r.water,r.ratio,p.minutes,r.material,r.margin]})}
 function render(){
   $("origin").textContent=s.source==="SYNTHETIC"?"SYNTHETIC TRIAL":"FIELD NOTEBOOK";
@@ -35,7 +37,7 @@ function render(){
   $("prices").innerHTML=Object.entries(pr).map(([k,l])=>control("rate"+k,l,s.c[k],"number")).join("");
   $("costs").innerHTML=Object.keys(s.costs).map((n,i)=>{const sum=Ridge.fields.reduce((t,k)=>t+Number(s.costs[n][k]),0);return '<details><summary>'+esc(n)+' · '+fmt(sum)+' CU/m · '+fmt(sum*10000/s.c.pitch)+' CU/ha</summary><div class="form">'+Ridge.fields.map((k,j)=>control("cost"+i+"_"+k,rates[j]+" (CU/m)",s.costs[n][k],"number")).join("")+'</div></details>'}).join("");
   $("events").innerHTML=table(["Date","Plot","Event","Observation"],s.events.map(e=>[e.date,e.plot,e.type,e.note]));
-  $("results").innerHTML=table(heads,resrows().map(r=>r.map(v=>v===""||v===null?"—":typeof v==="number"?fmt(v):v)));
+  $("results").innerHTML=table(shown.map(i=>heads[i]),resrows().map(r=>shown.map(i=>r[i]).map(v=>v===""||v===null?"—":typeof v==="number"?fmt(v):v)));
   $("valveResults").innerHTML=s.c.meter==="Shared valve"?"<h3>Whole-valve totals across all covers</h3><p>Each meter enters once. A mixed-cover valve measures combined productivity. Leave treatment-specific water ratios empty until delivery shares are verified.</p>"+table(["Valve","Marketable kg","Metered m³","Combined kg/m³"],Object.keys(s.valves).map(id=>{const v=Ridge.valveSummary(s,id);return [id,fmt(v.sale),fmt(v.water),fmt(v.ratio)]})):"";
   $("comparison").innerHTML=[s.c.twin,s.c.slit].map(n=>{
     const q=Ridge.compare(s,n.trim(),"ratio"),m=Ridge.compare(s,n.trim(),"margin");

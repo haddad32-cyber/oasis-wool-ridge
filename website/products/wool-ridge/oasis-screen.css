@@ -108,3 +108,5 @@ thead th {background: var(--surface-raised)}
 .blank {border-color: var(--muted)}
 /* Printable cut geometry keeps its paper ground and black cut lines. */
 #drawing {color-scheme: light}
+#results th:first-child {background: var(--surface-raised)}
+#results td:first-child {background: var(--surface); box-shadow: 1px 0 0 var(--line)}

@@ -47,3 +47,7 @@ Expect 14 passing tests. `build-demo.cjs` rewrites the generated CSVs and defaul
   showing about 5 at a time, with no fixed Plot column, so it is hard to read on a phone. The two
   "Paired metric" tables are about 20 px wider than their box, and the printable sheets page is a
   few px wider than a phone.
+- 2026-12-02 (local, not deployed): results table fixed for phones. On screen it now shows Plot,
+  Cover, Marketable kg/m³ and Margin CU/m² first (`shown` in `app.js`); the Plot column stays
+  pinned while swiping; cells stay on one line; tighter cell padding under 720 px so the Paired
+  metric tables fit. The downloaded results CSV keeps its original column order.
