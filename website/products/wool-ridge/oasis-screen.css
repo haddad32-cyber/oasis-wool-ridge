@@ -1,0 +1,110 @@
+/* The public Oasis product palette, bundled so the field lab also works offline. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibmplexsans.ttf") format("truetype");
+  font-weight: 100 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Unbounded;
+  src: url("fonts/unbounded.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibmplexmono.ttf") format("truetype");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --night: #15122e;
+  --deep: #0f0c24;
+  --surface: #211c45;
+  --surface-raised: #2b2559;
+  --ink: #eee6d6;
+  --muted: #b9b0c9;
+  --line: #49425f;
+  --heat: #f6a43a;
+  --hot: #ffebb0;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+html, body, body.evidence {
+  color: var(--ink);
+  background: var(--night);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+header, footer, .evidence header, .evidence footer {
+  color: var(--ink);
+  background: var(--deep);
+}
+header {border-bottom: 1px solid var(--line)}
+footer {border-top: 1px solid var(--line)}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font: 650 1rem Unbounded, "Segoe UI", sans-serif;
+}
+.brand img {width: 30px; height: 30px}
+header a, footer a {color: var(--ink)}
+header nav a, .evidence header nav a {color: var(--muted)}
+header nav a:hover, header nav a[aria-current] {color: var(--ink)}
+main h1, main h2, main h3, .evidence h1, .evidence h2 {
+  font-family: Unbounded, "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+.hero, .hero > *, .form > *, .metrics > * {min-width: 0}
+.hero h1 {font-size: clamp(2.65rem, 6vw, 5.3rem)}
+.hero figure img {border: 1px solid var(--line); border-radius: 22px}
+.hero p {max-width: 42ch}
+.over, .mono, .spec, .evidence .study {color: var(--heat)}
+.note, figcaption, .metric span {color: var(--muted)}
+main a, .evidence main a {color: var(--hot)}
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, summary:focus-visible {outline: 2px solid var(--hot); outline-offset: 3px}
+button, .btn, .button {
+  background: var(--heat);
+  color: var(--deep);
+  border: 1px solid var(--heat);
+  border-radius: 6px;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+button:hover, .btn:hover, .button:hover {color: var(--deep); background: var(--hot)}
+button.light, .light, .cards a {
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+}
+.light:hover, .cards a:hover {border-color: var(--hot)}
+.panel, .panel.live, details, article, fieldset, .reference section {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line);
+}
+.metric, .plot, .plot:nth-child(even), .notice, #status {
+  color: var(--ink);
+  background: var(--surface-raised);
+}
+.metric, .plot, .notice {border-color: var(--heat)}
+.plot:nth-child(even) {background: #39305d}
+.pill {
+  color: var(--hot);
+  border-color: #78624b;
+  background: #31243c;
+}
+input, select, textarea {
+  color: var(--ink);
+  background: var(--deep);
+  border-color: #766d8d;
+}
+input::file-selector-button {font: inherit}
+nav, table, tr, th, td, .line, .evidence section, .sheets .sheet, hr {
+  border-color: var(--line);
+}
+table {background: var(--surface)}
+thead th {background: var(--surface-raised)}
+#error {color: #ffae9e}
+.blank {border-color: var(--muted)}
+/* Printable cut geometry keeps its paper ground and black cut lines. */
+#drawing {color-scheme: light}
