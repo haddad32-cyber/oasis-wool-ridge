@@ -10,13 +10,13 @@ Read `README.md` first, then `integration/README.md` for how the page reaches th
 
 ## Owner and priorities (all Oasis Agritech projects)
 
-- Owner: Hicham Haddad (GitHub `haddad32-cyber`). He is not a programmer: explain in plain
+- Owner: Hicham Haddad (GitHub `oasisagritech`). He is not a programmer: explain in plain
   words and lead with what it means on the farm.
 - Projects are for Egyptian farms, built cheap and simple first, offline, with no paid cloud services.
   Each product has a live page and build kit on https://oasisagritech.org.
 - Ask before anything public or outward: merging or pushing to `main`, deploying, changing GitHub
   settings, buying anything.
-- Commit email: `haddad32-cyber@users.noreply.github.com`. Never commit the personal email.
+- Commit email: `227237375+oasisagritech@users.noreply.github.com`. Never commit the personal email.
 
 ## How the live page is served
 

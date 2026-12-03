@@ -5,6 +5,7 @@ test("every bundled page has existing local links, assets and downloads",()=>{
   const html=fs.readFileSync(path.join(root,file),"utf8");
   for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
    if(/^(?:https?:|mailto:)/.test(url))continue;
+   if(url.startsWith("/"))continue; // shared site header, footer and styles come from the main oasisagritech.org Worker
    const [p,anchor]=url.split("#"),target=p?path.resolve(root,path.dirname(file),p):path.join(root,file);
    assert.ok(fs.existsSync(target),file+" -> "+url);
    if(anchor)assert.ok(fs.readFileSync(target,"utf8").includes('id="'+anchor+'"'),url);
